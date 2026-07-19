@@ -18,7 +18,9 @@ const connectDB = async () => {
 
     console.log("URI length:", process.env.MONGO_URI.length);
 
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(process.env.MONGO_URI, {
+  serverSelectionTimeoutMS: 10000,
+});
 
     console.log("Database connected successfully!");
 
