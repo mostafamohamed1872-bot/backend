@@ -1,4 +1,5 @@
 require("dotenv").config();
+console.log("MONGO CHECK:", process.env.MONGO_URI ? "FOUND" : "MISSING");
 
 const dns = require("dns");
 
