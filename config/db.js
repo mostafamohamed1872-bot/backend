@@ -7,12 +7,23 @@ const mongoose = require("mongoose");
 
 const connectDB = async () => {
   try {
+    console.log(
+      "MONGO_URI CHECK:",
+      process.env.MONGO_URI ? "FOUND" : "MISSING"
+    );
+
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI is not defined");
+    }
+
+    console.log("URI length:", process.env.MONGO_URI.length);
+
     await mongoose.connect(process.env.MONGO_URI);
 
     console.log("Database connected successfully!");
 
   } catch (error) {
-    console.log("Database connection error:", error);
+    console.log("Database connection error:", error.message);
     process.exit(1);
   }
 };
