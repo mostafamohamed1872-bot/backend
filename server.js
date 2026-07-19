@@ -1,4 +1,5 @@
 require("dotenv").config();
+
 console.log("MONGO CHECK:", process.env.MONGO_URI ? "FOUND" : "MISSING");
 
 const dns = require("dns");
@@ -9,6 +10,7 @@ dns.setDefaultResultOrder("ipv4first");
 const express = require("express");
 const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
+const connectDB = require("./config/db");
 
 const app = express();
 
@@ -17,14 +19,24 @@ app.use(cors());
 
 app.use(authRoutes);
 
-const connectDB = require("./config/db");
-
-connectDB();
-
 app.get("/", (req, res) => {
   res.send("Backend is working");
 });
 
-app.listen(process.env.PORT || 3000, () => {
-  console.log("Server running on port " + (process.env.PORT || 3000));
-});
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(process.env.PORT || 3000, () => {
+      console.log(
+        "Server running on port " + (process.env.PORT || 3000)
+      );
+    });
+
+  } catch (error) {
+    console.error("Startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
